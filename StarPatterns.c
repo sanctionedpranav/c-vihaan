@@ -53,17 +53,34 @@ int main()
 
     // Palindromic Number Pyramid.
 
+    // for (int row = 1; row <= n; row++)
+    // {
+    //     for (int col = 1; col <= 2 * n - 1; col++)
+    //     {
+    //         if(col >= n - row + 1 && col <= n + row - 1){
+    //             if(col <= n){
+    //                 printf("%d ", col + row - n);
+    //             } else {
+    //                 printf("%d ", row - col + n);
+    //             }
+    //         } else {
+    //             printf("  ");
+    //         }
+    //     }
+    //     printf("\n");
+    // }
+
+    // Reverse alphabetical triangle
     for (int row = 1; row <= n; row++)
     {
-        for (int col = 1; col <= 2 * n - 1; col++)
+        for (int col = 1; col <= n; col++)
         {
-            if(col >= n - row + 1 && col <= n + row - 1){
-                if(col <= n){
-                    printf("%d ", col + row - n);
-                } else {
-                    printf("%d ", row - col + n);
-                }
-            } else {
+            if (col <= row)
+            {
+                printf("%c ", 'A' + row - col);
+            }
+            else
+            {
                 printf("  ");
             }
         }
