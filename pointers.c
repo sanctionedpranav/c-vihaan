@@ -105,19 +105,37 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include <stdio.h>
+#include <stdlib.h>
+
 int main(void)
 {
-    int n = 5;
-
-    int *arr = calloc((size_t)n, sizeof *arr);
+    int *arr = malloc(3 * sizeof *arr);
 
     if (arr == NULL)
     {
-        printf("Memory allocation failed\n");
         return 1;
     }
 
-    for (int i = 0; i < n; i++)
+    arr[0] = 10;
+    arr[1] = 20;
+    arr[2] = 30;
+
+    int *temp = realloc(arr, 5 * sizeof *arr);
+
+    if (temp == NULL)
+    {
+        // The original arr is still allocated and remains valid.
+        free(arr);
+        return 1;
+    }
+
+    arr = temp;
+
+    arr[3] = 40;
+    arr[4] = 50;
+
+    for (int i = 0; i < 5; i++)
     {
         printf("%d ", arr[i]);
     }
